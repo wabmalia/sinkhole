@@ -24,6 +24,8 @@ const el = {
   soloBox: $('solo-box'),
   makeBox: $('make'),
   multiTitle: $('multi-title'),
+  multiBox: $('multi-box'),
+  offlineNote: $('offline-note'),
   hostNote: $('host-note'),
   hostOr: $('host-or'),
   create: $<HTMLButtonElement>('create'),
@@ -127,6 +129,10 @@ export function setupScreens() {
   // only changes the hash, without reloading, so pick the code up now. Out of
   // a solo game first; never out of a room with others, which a click on a
   // link shouldn't end.
+  // Offline (a plane, no signal): multiplayer can't work, so it hides until
+  // the connection is back.
+  window.addEventListener('online', render);
+  window.addEventListener('offline', render);
   window.addEventListener('hashchange', () => {
     if (session.status === 'room' && session.solo && codeInLink()) {
       const code = codeInLink();
@@ -164,6 +170,8 @@ function render() {
   // From an invite link: just the code to join.
   el.create.hidden = el.hostOr.hidden = el.hostNote.hidden = el.soloBox.hidden = el.makeBox.hidden = !!linkCode;
   el.multiTitle.textContent = linkCode ? 'JOIN A ROOM' : 'MULTIPLAYER';
+  el.multiBox.hidden = !navigator.onLine;
+  el.offlineNote.hidden = navigator.onLine;
 
   el.lobby.hidden = !inRoom || !!game;
   if (!game || game.phase !== 'over') {

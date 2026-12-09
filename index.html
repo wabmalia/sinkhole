@@ -91,7 +91,7 @@
         <legend class="label">SOLO</legend>
         <button class="btn btn-big" id="solo" type="button">PLAY SOLO</button>
       </fieldset>
-      <fieldset class="panel box">
+      <fieldset class="panel box" id="multi-box">
         <legend class="label" id="multi-title">MULTIPLAYER</legend>
         <input class="field" id="name" maxlength="16" placeholder="Your nickname" aria-label="Nickname" autocomplete="off" spellcheck="false">
         <button class="btn btn-big" id="create" type="button">HOST A ROOM</button>
@@ -103,6 +103,7 @@
         </form>
         <p class="note" id="host-note">Up to 8 players. A nickname, not your real name.</p>
       </fieldset>
+      <p class="note" id="offline-note" hidden>You're offline: solo only.</p>
     </div>
 
     <div class="panel status" id="connecting" hidden>
